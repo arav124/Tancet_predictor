@@ -1,7 +1,7 @@
 import pandas as pd
 import glob
 import os
-
+import re
 RAW_PATH = "data/raw/"
 PROCESSED_PATH = "data/processed/allotments_raw.csv"
 
@@ -10,7 +10,16 @@ def load_and_clean():
     dfs = []
 
     for file in all_files:
-        year = os.path.basename(file).split("_")[0]  # assumes file name like 2025_allotments.xlsx
+        
+        
+
+        # Extract 4-digit year from the filename
+        match = re.search(r'(\d{4})', os.path.basename(file))
+        if match:
+            year = int(match.group(1))
+        else:
+            year = None  # Skip or handle if no year found
+
         df = pd.read_excel(file)
 
         # Standardize column names (lowercase, replace spaces with underscores)
